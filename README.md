@@ -63,16 +63,25 @@ outcome, the F-16 crash, the Sarov blast, the Fort Hood execution). Figures
 that sources reported as claims (e.g. Iran's tanker claim) are worded as
 claims in the image.
 
-## Validation (run locally 2026-12-07 ~00:49 CST)
+## Validation (re-run locally 2026-12-07 ~01:15 CST after the layout
+revision below)
 
 - Ran `python3 main.py` twice; both runs wrote identical bytes:
-  - SHA256: `df525a8e69cbdf5d18a4c1db61452cae4666dd231796d93272ae3cccb00a7bf9`
+  - SHA256: `7802591e18c2ac39f6b3b04710c023b139deb0dce7dd98bb1ced835aa32a29b5`
   - `cmp` of the two outputs: identical.
-- File size: **123,549 bytes** (≤ 1 MiB ✓)
+- File size: **123,403 bytes** (≤ 1 MiB ✓)
 - Dimensions: **1024 × 1024 px**, PNG, RGB (≤ 1024×1024 ✓)
 - Visual check: masthead, lead story with skyline illustration, six story
   cards, ticker and footer all render legibly with no text overflowing its
   card or the page edge. A preview copy is kept at `output/entry.png`.
+
+Layout revision (2026-12-07 ~01:15 CST), two changes: (1) the lead
+illustration's explosion was a symmetric 12-spike starburst that read as
+a sun — replaced with an irregular jagged burst plus grey smoke; (2) the
+bottom ~60 px paper band was empty — cards grew 148 → 156 px tall and
+the ticker/footer moved down (ticker 924–974, footer at 988), leaving
+only an ~18 px margin. Date verified: 5 December 2026 was a Saturday,
+and all 7 stories (lead + 6 cards) plus the 4-item ticker are present.
 - Local Python was 3.12.3 (Pillow 10.2.0); the program uses no 3.13-only
   features and should run unchanged under Python 3.13.
 

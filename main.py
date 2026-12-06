@@ -66,20 +66,28 @@ def draw_text_block(draw, x, y, lines, fnt, fill, leading):
 
 
 def explosion(draw, cx, cy, r):
-    """Deterministic starburst: fixed 12 spikes, no randomness."""
+    """Irregular blast, not a sun: fixed jagged radii (deterministic),
+    a grey smoke cloud above, and a small bright core. The old version
+    was a perfectly symmetric 12-spike starburst, which read as a sun."""
     import math
-    outer, inner = [], []
-    for i in range(12):
-        a = math.pi * i / 6
-        outer.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        a2 = a + math.pi / 12
-        inner.append((cx + r * 0.45 * math.cos(a2), cy + r * 0.45 * math.sin(a2)))
+    # Smoke first (behind the fireball), offset up-left.
+    draw.ellipse([cx - r * 0.85, cy - r * 1.25, cx + r * 0.55, cy - r * 0.15],
+                 fill=(70, 70, 78))
+    draw.ellipse([cx - r * 0.35, cy - r * 1.05, cx + r * 0.95, cy - r * 0.05],
+                 fill=(96, 96, 104))
+    radii = [1.0, 0.45, 0.8, 0.55, 0.95, 0.4, 0.75, 0.5,
+             1.0, 0.45, 0.85, 0.5, 0.9, 0.42, 0.78, 0.55]
     pts = []
-    for o, n in zip(outer, inner):
-        pts += [o, n]
-    draw.polygon(pts, fill=(255, 176, 32))
-    draw.ellipse([cx - r * 0.34, cy - r * 0.34, cx + r * 0.34, cy + r * 0.34],
-                 fill=(255, 94, 20))
+    for i, rr in enumerate(radii):
+        a = math.pi * i / 8
+        pts.append((cx + r * rr * math.cos(a), cy + r * rr * math.sin(a)))
+    draw.polygon(pts, fill=(255, 140, 0))
+    core = []
+    for i, rr in enumerate(radii):
+        a = math.pi * i / 8 + math.pi / 16
+        core.append((cx + r * rr * 0.45 * math.cos(a),
+                     cy + r * rr * 0.45 * math.sin(a)))
+    draw.polygon(core, fill=(255, 210, 60))
 
 
 def skyline(draw, x0, y0, x1, y1):
@@ -197,24 +205,26 @@ def build():
          "MI6 chief warns on AI",
          "Spy chief urges an AI hotline with China; Gambia votes; 50 killed in Nigeria."),
     ]
-    gx, gy, cw, ch, gap = 28, 428, 472, 148, 24
+    gx, gy, cw, ch, gap = 28, 428, 472, 156, 24
     for i, (tag, color, kind, head, deck) in enumerate(cards):
         x = gx + (i % 2) * (cw + gap)
         y = gy + (i // 2) * (ch + 10)
         card(d, x, y, cw, ch, tag, color, kind, head, deck)
 
     # ---- Ticker ---------------------------------------------------------
-    d.rectangle([0, 900, W, 950], fill=NAVY)
+    # Cards now end at 916 (was 892); ticker/footer moved down to fill
+    # the ~60 px empty paper band that used to sit at the bottom.
+    d.rectangle([0, 924, W, 974], fill=NAVY)
     ticker = ("ALSO:  Bolton jailed 6 months  •  Waltz named White House "
               "press secretary  •  Yoon sentence cut to 23 years  •  "
               "Ebola cases pass 12,500")
     tsize = 21
     while d.textlength(ticker, font=SANS_B(tsize)) > 968 and tsize > 10:
         tsize -= 1
-    d.text((28, 914), ticker, font=SANS_B(tsize), fill=WHITE)
+    d.text((28, 938), ticker, font=SANS_B(tsize), fill=WHITE)
 
     # ---- Footer ---------------------------------------------------------
-    d.text((28, 964),
+    d.text((28, 988),
            "5 December 2026 — Sources: Reuters, BBC World Service, Horizon, "
            "Open Chronicle, Daily Digest.",
            font=SANS(18), fill=GREY)
