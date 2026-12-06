@@ -1,9 +1,14 @@
 # One day's world news, one image — Saturday 5 December 2026
 
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/Xiaodi521-cmyk/makefun-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/Xiaodi521-cmyk/makefun-news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+
 A make.fun entry for **"Sum up 5 December's world news in one image"**
 (competition `news-image-20261205`, $100 in prizes across 50 places:
 1st $20, 2nd $12, 3rd $6, 4th–10th $2, 11th–50th $1.20).
 Deadline: **2026-12-07 00:00 UTC (08:00 CST)**.
+Bounty page: https://make.fun/bounty/news-image-20261205
 
 The deliverable is a program at the repository root that writes a single
 image to `/output/entry.png`: a PNG no larger than 1 MiB and no bigger
